@@ -23,9 +23,9 @@ const LIBERTY_STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
 // one cluster. Lower = markers stay separate even when close together /
 // overlapping; higher = they merge sooner. Tune this single number to
 // change when clustering kicks in — it's independent of marker icon size.
-// 24 = about the diameter of the smallest cluster circle, so circles sit side by
-// side instead of on top of each other (it was 9 with 32 px circles).
-const CLUSTER_RADIUS_PX = 24;
+// 40 = a little over the diameter of the largest cluster circle, so circles sit
+// side by side instead of on top of each other (it was 9 with 32 px circles).
+const CLUSTER_RADIUS_PX = 40;
 
 // OpenTopoMap's public tile server is meant for moderate load (its published
 // policy asks for roughly 2 req/s per site) with mandatory attribution.
@@ -252,6 +252,9 @@ export function initHutsMap(options: InitMapOptions): void {
         'text-field': ['get', 'point_count_abbreviated'],
         'text-font': ['Noto Sans Bold'],
         'text-size': 11,
+        // Without these the label collision check leaves some circles with no number.
+        'text-allow-overlap': true,
+        'text-ignore-placement': true,
       },
       paint: { 'text-color': '#ffffff' },
     });
