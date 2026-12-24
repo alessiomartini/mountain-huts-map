@@ -100,6 +100,13 @@ const featureCollection = hutsToFeatureCollection(typedHuts, lang);
     box-shadow: var(--shadow-card);
     overflow: hidden;
   }
+  /* On phones the centred switcher ends up under the Legend button. */
+  @media (max-width: 480px) {
+    .map-style-switcher {
+      left: 1rem;
+      transform: none;
+    }
+  }
   .map-style-switcher button {
     padding: 0.5rem 1rem;
     border: none;
